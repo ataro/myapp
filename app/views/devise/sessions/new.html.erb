@@ -1,0 +1,39 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow border-0">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4 fw-bold text-primary">ログイン</h2>
+
+          <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+            <div class="mb-3">
+              <%= f.label :email, "メールアドレス", class: "form-label fw-semibold" %>
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-lg", placeholder: "name@example.com" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :password, "パスワード", class: "form-label fw-semibold" %>
+              <%= f.password_field :password, autocomplete: "current-password", class: "form-control form-control-lg" %>
+            </div>
+
+            <% if devise_mapping.rememberable? %>
+              <div class="mb-3 form-check">
+                <%= f.check_box :remember_me, class: "form-check-input" %>
+                <%= f.label :remember_me, "ログイン状態を保持する", class: "form-check-label small text-muted" %>
+              </div>
+            <% end %>
+
+            <div class="d-grid gap-2 mt-4">
+              <%= f.submit "ログインする", class: "btn btn-primary btn-lg shadow-sm" %>
+            </div>
+          <% end %>
+
+          <div class="mt-4 text-center">
+            <hr class="text-muted">
+            <%= render "devise/shared/links" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+ja:
+  helpers:
+    submit:
+      create: "%{model}を投稿する"
+      update: "%{model}を更新する"
+  activerecord:
+    models:
+      post: "投稿"
+    attributes:
+      post:
+        title: "タイトル"
+        body: "内容"
+        image: "画像"
+    errors:
+      messages:
+        blank: "を入力してください"
+  # これを追加すると、共通のエラーメッセージも日本語になります
+  errors:
+    messages:
+      blank: "を入力してください"
+  
+  devise:
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "既にログアウトしています。"
+    registrations:
+      signed_up: "アカウント登録が完了しました。"
+      updated: "アカウント情報を更新しました。"
+      destroyed: "アカウントを削除しました。またのご利用をお待ちしております。"
+    failure:
+      unauthenticated: "ログインまたは登録が必要です。"
+      invalid: "メールアドレスまたはパスワードが違います。"
+      not_found_in_database: "メールアドレスまたはパスワードが違います。"
+      last_attempt: "あと1回でアカウントがロックされます。"
+
+
+  posts:
+    created: "投稿を作成しました。"
+    updated: "投稿を更新しました。"
+    destroyed: "投稿を削除しました。"
+
+

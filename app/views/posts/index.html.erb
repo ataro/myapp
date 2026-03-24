@@ -1,0 +1,46 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<h1>投稿一覧</h1>
+
+<table class="table table-hover align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th style="width: 100px;">Photo</th> <th>Title</th>
+      <th>Body</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+        <td>
+          <% if post.image.attached? %>
+            <%# 画像がある場合は、小さく（50pxなど）表示 %>
+            <%= image_tag post.image, class: "img-thumbnail rounded", style: "width: 80px; height: 80px; object-fit: cover;" %>
+          <% else %>
+            <%# 画像がない場合は、プレースホルダー（ダミー）を出すとかっこいい %>
+            <div class="bg-light text-center rounded d-flex align-content-center justify-content-center border" style="width: 80px; height: 80px;">
+              <small class="text-muted" style="align-self: center;">No Image</small>
+            </div>
+          <% end %>
+        </td>
+        <td class="fw-bold"><%= post.title %></td>
+        <td><%= truncate(post.body, length: 30) %></td> 
+        <td>
+          <div class="btn-group" role="group">
+            <%= link_to "表示", post, class: "btn btn-sm btn-outline-primary" %>
+            <%= link_to "編集", edit_post_path(post), class: "btn btn-sm btn-outline-secondary" %>
+            
+            <%# 削除ボタンは danger（赤）にして注意を促します %>
+            <%= link_to "削除", post, data: { turbo_method: :delete, turbo_confirm: "本当に消してもよろしいですか？" }, class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </td>
+
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "新規投稿", new_post_path, class: "btn btn-primary shadow" %>

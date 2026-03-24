@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+
+
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-body">
+      <h1 class="card-title"><%= @post.title %></h1>
+      <p class="text-muted small">投稿者: <%= @post.user.email %></p>
+      <hr>
+      
+      <% if @post.image.attached? %>
+        <div class="mb-3">
+          <%= image_tag @post.image, class: "img-fluid rounded", style: "max-width: 100%; height: auto;" %>
+        </div>
+      <% end %>
+
+      <p class="card-text"><%= @post.body %></p>
+      
+      <div class="mt-4">
+        <%= link_to "一覧に戻る", posts_path, class: "btn btn-outline-secondary" %>
+        <% if user_signed_in? && @post.user == current_user %>
+          <%= link_to "編集", edit_post_path(@post), class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

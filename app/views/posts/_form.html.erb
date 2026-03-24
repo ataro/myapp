@@ -1,0 +1,35 @@
+<%= form_with(model: post, class: "shadow p-4 bg-light rounded") do |form| %>
+
+  <%# --- ここからエラーメッセージ表示 --- %>
+  <% if post.errors.any? %>
+    <div class="alert alert-danger shadow-sm mb-4">
+      <h6 class="alert-heading fw-bold"><%= post.errors.count %>件のエラーが発生しました:</h6>
+      <ul class="mb-0">
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%# --- ここまで --- %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label fw-bold" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "タイトルを入力..." %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :body, class: "form-label fw-bold" %>
+    <%= form.text_area :body, rows: 5, class: "form-control", placeholder: "内容を入力..." %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :image, "写真をアップロード", class: "form-label fw-bold" %>
+    <%# class: "form-control" をつけると、Bootstrap風の綺麗なボタンになります %>
+    <%= form.file_field :image, class: "form-control" %>
+  </div>
+
+  <div class="mt-4">
+    <%= form.submit "投稿する", class: "btn btn-success w-100 py-2 shadow-sm" %>
+  </div>
+<% end %>

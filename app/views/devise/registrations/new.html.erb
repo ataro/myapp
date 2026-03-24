@@ -1,0 +1,42 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow border-0">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4 fw-bold text-success">新規アカウント登録</h2>
+
+          <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+            <%= render "devise/shared/error_messages", resource: resource %>
+
+            <div class="mb-3">
+              <%= f.label :email, "メールアドレス", class: "form-label fw-semibold" %>
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :password, "パスワード", class: "form-label fw-semibold" %>
+              <% if @minimum_password_length %>
+                <span class="small text-muted">(<%= @minimum_password_length %> 文字以上)</span>
+              <% end %>
+              <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :password_confirmation, "パスワード（確認用）", class: "form-label fw-semibold" %>
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <%= f.submit "無料で登録する", class: "btn btn-success btn-lg shadow-sm" %>
+            </div>
+          <% end %>
+
+          <div class="mt-4 text-center">
+            <hr class="text-muted">
+            <%= render "devise/shared/links" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
